@@ -383,4 +383,240 @@ class ReportController extends Controller
             ],
         ], 200);
     }
+
+     public function trialBalanceSummary(Request $request, $view = "expand")
+    {
+        $creatorId = $request->user()->id;
+
+        if (!empty($request->start_date) && !empty($request->end_date)) {
+            $start = $request->start_date;
+            $end   = $request->end_date;
+        } else {
+            $start = date('Y-01-01');
+            $end   = date('Y-m-d', strtotime('+1 day'));
+        }
+
+        $types = ChartOfAccountType::where('created_by', $creatorId)->get();
+
+        $totalAccounts = [];
+        $totalAccount = [];
+
+        foreach ($types as $type) {
+            $parentAccounts = ChartOfAccountParent::where('type', $type->id)
+                ->where('created_by', $creatorId)
+                ->get();
+
+            $totalParentAccountArray = [];
+
+            if ($parentAccounts->isNotEmpty()) {
+                foreach ($parentAccounts as $parentAccount) {
+                    $parentAccountArray = [];
+                    $parentAccountArrayTotal = [];
+
+                    $parentAccs = TransactionLines::select(
+                            'chart_of_accounts.id',
+                            'chart_of_accounts.code',
+                            'chart_of_accounts.name',
+                            DB::raw('sum(debit) as totalDebit'),
+                            DB::raw('sum(credit) as totalCredit')
+                        )
+                        ->leftJoin('chart_of_accounts', 'transaction_lines.account_id', 'chart_of_accounts.id')
+                        ->leftJoin('chart_of_account_types', 'chart_of_accounts.type', 'chart_of_account_types.id')
+                        ->where('chart_of_accounts.type', $type->id)
+                        ->where('chart_of_accounts.name', $parentAccount->name)
+                        ->where('transaction_lines.created_by', $creatorId)
+                        ->where('transaction_lines.date', '>=', $start)
+                        ->where('transaction_lines.date', '<=', $end)
+                        ->groupBy('account_id')
+                        ->get()
+                        ->toArray();
+
+                    $accounts = TransactionLines::select(
+                            'chart_of_accounts.id',
+                            'chart_of_accounts.code',
+                            'chart_of_accounts.name',
+                            DB::raw('sum(debit) as totalDebit'),
+                            DB::raw('sum(credit) as totalCredit')
+                        )
+                        ->leftJoin('chart_of_accounts', 'transaction_lines.account_id', 'chart_of_accounts.id')
+                        ->where('chart_of_accounts.type', $type->id)
+                        ->where('chart_of_accounts.parent', $parentAccount->id)
+                        ->where('transaction_lines.created_by', $creatorId)
+                        ->where('transaction_lines.date', '>=', $start)
+                        ->where('transaction_lines.date', '<=', $end)
+                        ->groupBy('account_id')
+                        ->get()
+                        ->toArray();
+
+                    if ($parentAccs == [] && $accounts != []) {
+                        $parentAccs = ChartOfAccount::select(
+                                'chart_of_accounts.id',
+                                'chart_of_accounts.code',
+                                'chart_of_accounts.name',
+                                DB::raw('0 as totalDebit'),
+                                DB::raw('0 as totalCredit')
+                            )
+                            ->leftJoin('chart_of_account_parents', 'chart_of_accounts.id', 'chart_of_account_parents.account')
+                            ->where('chart_of_accounts.type', $type->id)
+                            ->where('chart_of_accounts.name', $parentAccount->name)
+                            ->where('chart_of_accounts.created_by', $creatorId)
+                            ->get()
+                            ->toArray();
+                    } elseif ($parentAccs != [] && $accounts == []) {
+                        $parentAccs = [];
+                    }
+
+                    $parentcreditTotal = 0;
+                    $parenntdebitTotal = 0;
+
+                    foreach ($parentAccs as $account) {
+                        $data = [
+                            'account_id'   => $account['id'],
+                            'account_code' => $account['code'],
+                            'account_name' => $account['name'],
+                            'account'      => 'parent',
+                            'totalCredit'  => $account['totalCredit'],
+                            'totalDebit'   => $account['totalDebit'],
+                        ];
+
+                        $parentAccountArray[] = $data;
+                        $parentcreditTotal += $data['totalCredit'];
+                        $parenntdebitTotal += $data['totalDebit'];
+                    }
+
+                    foreach ($accounts as $account) {
+                        $balance = $account['totalCredit'] - $account['totalDebit'];
+
+                        if ($balance != 0) {
+                            $data = [
+                                'account_id'   => $account['id'],
+                                'account_code' => $account['code'],
+                                'account_name' => $account['name'],
+                                'account'      => 'subAccount',
+                                'totalCredit'  => $account['totalCredit'],
+                                'totalDebit'   => $account['totalDebit'],
+                            ];
+
+                            $parentAccountArray[] = $data;
+                            $parentcreditTotal += $data['totalCredit'];
+                            $parenntdebitTotal += $data['totalDebit'];
+                        }
+                    }
+
+                    if (!empty($parentAccountArray)) {
+                        $dataTotal = [
+                            'account_id'   => $parentAccount->account,
+                            'account_code' => '',
+                            'account'      => 'parentTotal',
+                            'account_name' => 'Total ' . $parentAccount->name,
+                            'totalCredit'  => $parentcreditTotal,
+                            'totalDebit'   => $parenntdebitTotal,
+                        ];
+
+                        $parentAccountArrayTotal[] = $dataTotal;
+                    }
+
+                    if ($parentAccountArray != []) {
+                        $totalArray = array_merge($parentAccountArray, $parentAccountArrayTotal);
+                        $totalParentAccountArray[] = $totalArray;
+                    }
+                }
+            }
+
+            if ($totalParentAccountArray != []) {
+                $accounts = TransactionLines::select(
+                        'chart_of_accounts.id as account_id',
+                        'chart_of_accounts.code as account_code',
+                        'chart_of_accounts.name as account_name',
+                        DB::raw('sum(debit) as totalDebit'),
+                        DB::raw('sum(credit) as totalCredit')
+                    )
+                    ->leftJoin('chart_of_accounts', 'transaction_lines.account_id', 'chart_of_accounts.id')
+                    ->leftJoin('chart_of_account_types', 'chart_of_accounts.type', 'chart_of_account_types.id')
+                    ->leftJoin('chart_of_account_parents', 'chart_of_accounts.name', 'chart_of_account_parents.name')
+                    ->where('chart_of_accounts.type', $type->id)
+                    ->where('chart_of_account_parents.account')
+                    ->where('chart_of_accounts.parent', '=', 'chart_of_account_parents.id')
+                    ->where('transaction_lines.created_by', $creatorId)
+                    ->where('transaction_lines.date', '>=', $start)
+                    ->where('transaction_lines.date', '<=', $end)
+                    ->groupBy('account_id')
+                    ->get()
+                    ->toArray();
+            } else {
+                $accounts = TransactionLines::select(
+                        'chart_of_accounts.id as account_id',
+                        'chart_of_accounts.code as account_code',
+                        'chart_of_accounts.name as account_name',
+                        DB::raw('sum(debit) as totalDebit'),
+                        DB::raw('sum(credit) as totalCredit')
+                    )
+                    ->leftJoin('chart_of_accounts', 'transaction_lines.account_id', 'chart_of_accounts.id')
+                    ->leftJoin('chart_of_account_types', 'chart_of_accounts.type', 'chart_of_account_types.id')
+                    ->where('chart_of_accounts.type', $type->id)
+                    ->where('transaction_lines.created_by', $creatorId)
+                    ->where('transaction_lines.date', '>=', $start)
+                    ->where('transaction_lines.date', '<=', $end)
+                    ->groupBy('account_id')
+                    ->get()
+                    ->toArray();
+            }
+
+            $name = $type->name;
+
+            if (!isset($totalAccount[$name])) {
+                $totalAccount[$name] = [];
+            }
+
+            $totalAccount[$name] = array_merge($totalAccount[$name], $accounts);
+
+            if ($totalParentAccountArray != []) {
+                $totalAccount[$name] = array_merge_recursive($totalAccount[$name], $totalParentAccountArray[0]);
+            }
+        }
+
+        foreach ($totalAccount as $category => $entries) {
+            foreach ($entries as $entry) {
+                if (!isset($entry['account_name'])) {
+                    continue;
+                }
+
+                $name = $entry['account_name'];
+
+                if (!isset($totalAccounts[$category][$name])) {
+                    $totalAccounts[$category][$name] = [
+                        'account_id'   => $entry['account_id'] ?? ($entry['account_id'] ?? null),
+                        'account_code' => $entry['account_code'] ?? '',
+                        'account_name' => $name,
+                        'account'      => $entry['account'] ?? '',
+                        'totalDebit'   => 0,
+                        'totalCredit'  => 0,
+                    ];
+                }
+
+                $totalDebit  = (float) ($entry['totalDebit'] ?? 0);
+                $totalCredit = (float) ($entry['totalCredit'] ?? 0);
+
+                if ($totalDebit < 0) {
+                    $totalAccounts[$category][$name]['totalDebit']  += 0;
+                    $totalAccounts[$category][$name]['totalCredit'] += -$totalDebit;
+                } else {
+                    $totalAccounts[$category][$name]['totalDebit']  += $totalDebit;
+                    $totalAccounts[$category][$name]['totalCredit'] += $totalCredit;
+                }
+            }
+        }
+
+        return response()->json([
+            'success' => true,
+            'data' => [
+                'filter' => [
+                    'startDateRange' => $start,
+                    'endDateRange'   => $end,
+                ],
+                'view'         => $view,
+                'totalAccounts'=> $totalAccounts,
+            ],
+        ], 200);
+    }
 }
