@@ -16,11 +16,16 @@ use App\Http\Controllers\Api\ChartOfAccountController;
 */
 
 Route::middleware('auth:sanctum')->group(function () {
-    Route::apiResource('chart-of-accounts', ChartOfAccountController::class)
-        ->only(['index', 'store', 'show', 'update', 'destroy']);
-
+    // Chart of Accounts Routes
+    Route::apiResource('chart-of-accounts', ChartOfAccountController::class)->only(['index', 'store', 'show', 'update', 'destroy']);
     Route::get('chart-of-accounts-create-data', [ChartOfAccountController::class, 'create']);
     Route::get('chart-of-accounts/{chartOfAccount}/edit-data', [ChartOfAccountController::class, 'edit']);
-
     Route::get('chart-of-accounts/sub-types', [ChartOfAccountController::class, 'getSubType']);
+    // Journal Entries Routes
+    Route::apiResource('journal-entries', JournalEntryController::class)->only(['index', 'store', 'show', 'update', 'destroy']);
+    Route::get('journal-entries-create-data', [JournalEntryController::class, 'create']);
+    Route::get('journal-entries/{journalEntry}/edit-data', [JournalEntryController::class, 'edit']);
+    Route::delete('journal-entries/items/{item_id}', [JournalEntryController::class, 'journalDestroy']);
+    Route::delete('journal-entries/account', [JournalEntryController::class, 'accountDestroy']);
+
 });
