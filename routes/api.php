@@ -28,4 +28,6 @@ Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
     Route::delete('journal-entries/items/{item_id}', [JournalEntryController::class, 'journalDestroy']);
     Route::delete('journal-entries/account', [JournalEntryController::class, 'accountDestroy']);
 
+    // Reporting Routes
+    Route::get('reports/ledger-summary', [ReportController::class, 'ledgerSummary']);
 });
