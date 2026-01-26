@@ -29,5 +29,6 @@ Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
     Route::delete('journal-entries/account', [JournalEntryController::class, 'accountDestroy']);
 
     // Reporting Routes
-    Route::get('reports/ledger-summary', [ReportController::class, 'ledgerSummary']);
+    Route::get('report/ledger-summary', [ReportController::class, 'ledgerSummary']);
+    Route::get('report/balance-sheet/{view?}/{collapseview?}', [ReportController::class, 'balanceSheet']);
 });
