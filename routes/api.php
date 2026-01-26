@@ -15,7 +15,7 @@ use App\Http\Controllers\Api\ChartOfAccountController;
 |
 */
 
-Route::middleware('auth:sanctum')->group(function () {
+Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
     // Chart of Accounts Routes
     Route::apiResource('chart-of-accounts', ChartOfAccountController::class)->only(['index', 'store', 'show', 'update', 'destroy']);
     Route::get('chart-of-accounts-create-data', [ChartOfAccountController::class, 'create']);
