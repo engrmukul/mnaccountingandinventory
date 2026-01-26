@@ -2,6 +2,7 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\ChartOfAccountController;
 
 /*
 |--------------------------------------------------------------------------
@@ -14,6 +15,12 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
+Route::middleware('auth:sanctum')->group(function () {
+    Route::apiResource('chart-of-accounts', ChartOfAccountController::class)
+        ->only(['index', 'store', 'show', 'update', 'destroy']);
+
+    Route::get('chart-of-accounts-create-data', [ChartOfAccountController::class, 'create']);
+    Route::get('chart-of-accounts/{chartOfAccount}/edit-data', [ChartOfAccountController::class, 'edit']);
+
+    Route::get('chart-of-accounts/sub-types', [ChartOfAccountController::class, 'getSubType']);
 });
