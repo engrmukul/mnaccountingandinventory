@@ -5,6 +5,11 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\ChartOfAccount;
 use Illuminate\Http\Request;
+use App\Models\TransactionLines;
+use App\Models\ChartOfAccountParent;
+use App\Models\ChartOfAccountType;
+use App\Models\ChartOfAccountSubType;
+use Illuminate\Support\Facades\DB;
 
 class ReportController extends Controller
 {
