@@ -261,3 +261,35 @@ body.custom-color .dash-header .dash-head-link:hover,
 body.custom-color .dash-header .dash-head-link:focus {
     background: rgba(255, 255, 255, 0.3) !important;
 }
+
+/* MetroNet sidebar: permanent brand-blue background (same blue as the old hover colour) */
+body.custom-color .dash-sidebar.light-sidebar,
+body.custom-color .dash-sidebar.light-sidebar .navbar-wrapper,
+body.custom-color .dash-sidebar.light-sidebar .navbar-content,
+body.custom-color .dash-sidebar.light-sidebar .m-header {
+    background: var(--color-customColor) !important;
+}
+body.custom-color .dash-sidebar.light-sidebar .dash-navbar > .dash-item > .dash-link,
+body.custom-color .dash-sidebar.light-sidebar .dash-navbar > .dash-item > .dash-link .dash-mtext,
+body.custom-color .dash-sidebar.light-sidebar .dash-navbar > .dash-item > .dash-link .dash-arrow,
+body.custom-color .dash-sidebar.light-sidebar .dash-submenu .dash-item > .dash-link,
+body.custom-color .dash-sidebar.light-sidebar .dash-navbar .dash-caption {
+    color: #fff !important;
+}
+/* active / hover item: translucent white so it stays visible on the blue */
+body.custom-color .dash-sidebar.light-sidebar .dash-navbar > .dash-item.active > .dash-link,
+body.custom-color .dash-sidebar.light-sidebar .dash-navbar > .dash-item:hover > .dash-link,
+body.custom-color .dash-sidebar.light-sidebar .dash-navbar > .dash-item.dash-trigger > .dash-link {
+    background: rgba(255, 255, 255, 0.2) !important;
+    box-shadow: none !important;
+    color: #fff !important;
+}
+body.custom-color .dash-sidebar.light-sidebar .dash-submenu .dash-item.active > .dash-link,
+body.custom-color .dash-sidebar.light-sidebar .dash-submenu .dash-item:hover > .dash-link {
+    background: transparent !important;
+    color: #fff !important;
+    font-weight: 700;
+}
+body.custom-color .dash-sidebar.light-sidebar .dash-submenu .dash-item::before {
+    background: #fff !important;
+}
