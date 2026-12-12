@@ -15,6 +15,9 @@ return [
 
     'name' => env('APP_NAME', 'Laravel'),
 
+    // One-click demo logins (also always on when APP_ENV=local)
+    'demo_login' => env('DEMO_LOGIN', false),
+
     /*
     |--------------------------------------------------------------------------
     | Application Environment

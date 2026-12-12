@@ -95,9 +95,9 @@ Route::get('/', function () {
     return redirect()->route('login');
 });
 
-// One-click demo logins (local environment only)
+// One-click demo logins (local environment or DEMO_LOGIN=true)
 Route::get('/demo-login/{type}', function ($type) {
-    abort_unless(app()->environment('local'), 404);
+    abort_unless(app()->environment('local') || config('app.demo_login'), 404);
 
     $internal = ['company' => 'company@example.com', 'accountant' => 'accountant@example.com'];
     if (isset($internal[$type])) {

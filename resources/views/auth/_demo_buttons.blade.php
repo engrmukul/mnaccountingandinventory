@@ -1,4 +1,4 @@
-@if (app()->environment('local'))
+@if (app()->environment('local') || config('app.demo_login'))
     @php $demoStyle = 'background:#1f2937 !important;color:#fff !important;border:1px solid #1f2937 !important;'; @endphp
     <p class="text-center text-muted mt-3 mb-0">{{ __('Quick demo login') }}</p>
     <div class="row">
