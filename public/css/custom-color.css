@@ -12,7 +12,7 @@ body.custom-color .dash-header .drp-language .drp-text,
 }
 
 body.custom-color .dash-header .drp-company .theme-avtar {
-    background: #e9d5e7;
+    background: #dfe1f5;
     color: var(--color-customColor);
 }
 
@@ -23,7 +23,7 @@ body.custom-color .dash-sidebar.light-sidebar .dash-navbar > .dash-item.active >
   body.custom-color .dash-sidebar .dash-navbar > .dash-item:hover > .dash-link {
     background: linear-gradient(141.55deg, var(--color-customColor) 3.46%, var(--color-customColor) 99.86%), var(--color-customColor);;
     color: #fff;
-    box-shadow: 0 5px 7px -1px rgba(146, 44, 136, 0.3);
+    box-shadow: 0 5px 7px -1px rgba(40, 48, 144, 0.3);
 }
 
 body.custom-color .dash-sidebar.light-sidebar .dash-navbar > .dash-item.active > .dash-link i, body.custom-color .dash-sidebar.light-sidebar .dash-navbar > .dash-item:active > .dash-link i, body.custom-color .dash-sidebar.light-sidebar .dash-navbar > .dash-item:focus > .dash-link i, body.custom-color .dash-sidebar.light-sidebar .dash-navbar > .dash-item:hover > .dash-link i,
@@ -87,7 +87,7 @@ body.custom-color .btn-outline-primary {
     --bs-btn-hover-color: #ffffff;
     --bs-btn-hover-bg: var(--color-customColor);
     --bs-btn-hover-border-color: var(--color-customColor);
-    --bs-btn-focus-shadow-rgb: 146, 44, 136;
+    --bs-btn-focus-shadow-rgb: 40, 48, 144;
     --bs-btn-active-color: #ffffff;
     --bs-btn-active-bg: var(--color-customColor);
     --bs-btn-active-border-color: var(--color-customColor);
@@ -99,9 +99,9 @@ body.custom-color .btn-outline-primary {
 }
 
 body.custom-color .btn-light-primary {
-    background: #e9d5e7;
+    background: #dfe1f5;
     color: var(--color-customColor);
-    border-color: #e9d5e7;
+    border-color: #dfe1f5;
 }
 
 body.custom-color .btn-light-primary:hover {
@@ -132,7 +132,7 @@ body.custom-color .btn-check:active + .btn-light-primary,
 
 body.custom-color .alert-primary {
     --bs-alert-color: var(--color-customColor);
-    --bs-alert-bg: #e9d5e7;
+    --bs-alert-bg: #dfe1f5;
     --bs-alert-border-color: #dec0db;
 }
 
@@ -141,9 +141,9 @@ body.custom-color .alert-primary .alert-link {
 }
 
 body.custom-color .badge.bg-light-primary {
-    background: #e9d5e7;
+    background: #dfe1f5;
     color: var(--color-customColor);
-    border-color: #e9d5e7;
+    border-color: #dfe1f5;
 }
 
 body.custom-color .page-item.active .page-link {
@@ -222,10 +222,42 @@ body.custom-color .form-check .form-check-input.input-primary:checked {
 
 body.custom-color pre[class*="language-"] > code {
     border-left-color: var(--color-customColor);
-    background-image: linear-gradient(transparent 50%, rgba(146, 44, 136, 0.04) 50%);
+    background-image: linear-gradient(transparent 50%, rgba(40, 48, 144, 0.04) 50%);
 }
 
 body.custom-color .card .card-header h5:after, body.custom-color .card .card-header .h5:after,
   body.custom-color .card .card-header .h5:after {
     background: var(--color-customColor);
+}
+/* MetroNet: solid brand-orange navbar (top bar) */
+body.custom-color .dash-header {
+    background: #e88810 !important; /* MetroNet logo orange */
+    box-shadow: 0 2px 12px rgba(232, 136, 16, 0.3) !important;
+    color: #fff !important;
+}
+body.custom-color .dash-header .hamburger-inner,
+body.custom-color .dash-header .hamburger-inner::before,
+body.custom-color .dash-header .hamburger-inner::after {
+    background-color: #fff !important;
+}
+
+/* MetroNet navbar: white text/icons on the orange bar at every screen size */
+body.custom-color .dash-header .dash-head-link,
+body.custom-color .dash-header .dash-head-link span,
+body.custom-color .dash-header .dash-head-link i,
+body.custom-color .dash-header .dash-head-link i.nocolor,
+body.custom-color .dash-header .drp-language .drp-text,
+body.custom-color .dash-header .drp-company .hide-mob,
+body.custom-color .dash-header .drp-arrow,
+body.custom-color .dash-header .header-wrapper a.dash-head-link {
+    color: #fff !important;
+}
+body.custom-color .dash-header .dash-head-link {
+    background: rgba(255, 255, 255, 0.18) !important;
+    border: 1px solid rgba(255, 255, 255, 0.55) !important;
+    box-shadow: none !important;
+}
+body.custom-color .dash-header .dash-head-link:hover,
+body.custom-color .dash-header .dash-head-link:focus {
+    background: rgba(255, 255, 255, 0.3) !important;
 }
