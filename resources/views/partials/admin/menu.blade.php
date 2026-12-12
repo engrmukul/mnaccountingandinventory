@@ -15,7 +15,7 @@ $SITE_RTL = !empty($setting['SITE_RTL']) ? $setting['SITE_RTL'] : 'off';
         <div class="m-header main-logo">
             <a href="" class="b-brand">
                 <img src="{{ $logo . (isset($company_logo) && !empty($company_logo) ? $company_logo : 'logo-dark.png') . '?' . time() }}"
-                    alt="{{ config('app.name', 'AccountGo') }}" class="logo logo-lg">
+                    alt="{{ config('app.name', 'MetroNet') }}" class="logo logo-lg">
             </a>
         </div>
 

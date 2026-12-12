@@ -37,7 +37,7 @@
 
 <head>
     <title>
-        {{ Utility::getValByName('title_text') ? Utility::getValByName('title_text') : config('app.name', 'Accountgo') }}
+        {{ Utility::getValByName('title_text') ? Utility::getValByName('title_text') : config('app.name', 'MetroNet') }}
         - @yield('page-title')</title>
 
     <meta charset="utf-8" />
@@ -45,7 +45,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="description" content="Dashboard Template Description" />
     <meta name="keywords" content="Dashboard Template" />
-    <meta name="author" content="Workdo" />
+    <meta name="author" content="MetroNet" />
 
     <!-- Primary Meta Tags -->
     <meta name="title" content={{ $seo_setting['meta_keywords'] }}>
@@ -123,7 +123,7 @@
                         <div class="navbar-brand">
                             <a href="">
                                 <img src="{{ $logo . (isset($company_logo) && !empty($company_logo) ? $company_logo : 'logo-dark.png') . '?' . time() }}"
-                                    class="logo" alt="{{ config('app.name', 'AccountGo') }}" class="logo logo-lg"
+                                    class="logo" alt="{{ config('app.name', 'MetroNet') }}" class="logo logo-lg"
                                     loading="lazy" style="height: 40px" />
                             </a>
                         </div>
@@ -155,7 +155,7 @@
                         <div class="row">
                             <div class="col-12">
                                 <span>{{ __('©') }} {{ date('Y') }}
-                                    {{ Utility::getValByName('footer_text') ? Utility::getValByName('footer_text') : config('app.name', 'AccountGo') }}</span>
+                                    {{ Utility::getValByName('footer_text') ? Utility::getValByName('footer_text') : config('app.name', 'MetroNet') }}</span>
                             </div>
                         </div>
                     </div>

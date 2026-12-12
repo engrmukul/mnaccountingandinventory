@@ -114,6 +114,7 @@
                 class="btn btn-secondary btn-block mt-2 text-white">{{ __('Customer Login') }}</a>
         </div>
 
+        @include('auth._demo_buttons')
     </div>
     {{ Form::close() }}
 @endsection

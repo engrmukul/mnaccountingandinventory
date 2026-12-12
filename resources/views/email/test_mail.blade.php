@@ -153,7 +153,7 @@
                                                                                     {{-- <img alt="" height="auto" src="{{$logo . '/' . (isset($company_logo) && !empty($company_logo) ? $company_logo : 'logo-dark.png')}}" style="border:none;display:block;outline:none;text-decoration:none;height:auto;width:100%;" title="" width="110"/> --}}
                                                                                     <img alt="" height="auto"
                                                                                         src="{{ $logo . (isset($company_logo) && !empty($company_logo) ? $company_logo : 'logo-dark.png') . '?' . time() }}"
-                                                                                        alt="{{ config('app.name', 'AccountGo') }}"
+                                                                                        alt="{{ config('app.name', 'MetroNet') }}"
                                                                                         class="logo logo-lg"
                                                                                         style="border:none;display:block;outline:none;text-decoration:none;height:auto;width:100%;"
                                                                                         title="" width="110">

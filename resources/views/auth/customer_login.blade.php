@@ -107,6 +107,7 @@
         </div>
 
     </div>
+    @include('auth._demo_buttons')
     {{Form::close()}}
 @endsection
 

@@ -92,8 +92,31 @@ use App\Http\Controllers\TaxController;
 */
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('login');
 });
+
+// One-click demo logins (local environment only)
+Route::get('/demo-login/{type}', function ($type) {
+    abort_unless(app()->environment('local'), 404);
+
+    $internal = ['company' => 'company@example.com', 'accountant' => 'accountant@example.com'];
+    if (isset($internal[$type])) {
+        $user = \App\Models\User::where('email', $internal[$type])->firstOrFail();
+        \Auth::guard('web')->login($user);
+        return redirect()->route('dashboard');
+    }
+    if ($type === 'vendor') {
+        $vender = \App\Models\Vender::where('email', 'vendor@example.com')->firstOrFail();
+        \Auth::guard('vender')->login($vender);
+        return redirect()->route('vender.dashboard');
+    }
+    if ($type === 'customer') {
+        $customer = \App\Models\Customer::where('email', 'customer@example.com')->firstOrFail();
+        \Auth::guard('customer')->login($customer);
+        return redirect()->route('customer.dashboard');
+    }
+    abort(404);
+})->name('demo.login');
 
 // Route::get('/dashboard', function () {
 //     return view('dashboard');
@@ -416,7 +439,6 @@ Route::prefix('vender')->as('vender.')->group(
     }
 );
 
-Route::get('/', [DashboardController::class, 'index'])->name('dashboard')->middleware(['XSS', 'revalidate']);
 Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard')->middleware(['auth', 'XSS', 'revalidate']);
 Route::get('user/{id}/plan', [UserController::class, 'upgradePlan'])->name('plan.upgrade')->middleware(['XSS', 'revalidate']);
 

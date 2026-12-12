@@ -33,7 +33,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="description" content="Dashboard Template Description" />
     <meta name="keywords" content="Dashboard Template" />
-    <meta name="author" content="Workdo" />
+    <meta name="author" content="MetroNet" />
 
     <!-- Primary Meta Tags -->
     <meta name="title" content={{ $seo_setting['meta_keywords'] }}>
