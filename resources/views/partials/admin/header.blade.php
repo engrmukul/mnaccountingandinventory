@@ -155,62 +155,6 @@
                 @endif
             </ul>
         </div>
-        <div class="ms-auto">
-            <ul class="list-unstyled">
-                <li class="dropdown dash-h-item drp-language">
-                    <a class="dash-head-link dropdown-toggle arrow-none me-0" data-bs-toggle="dropdown"
-                        href="#" role="button" aria-haspopup="false" aria-expanded="false">
-
-                        <i class="ti ti-world nocolor"></i>
-                        <span class="drp-text hide-mob">{{ ucFirst($languages->fullName ?? 'English') }}</span>
-                        <i class="ti ti-chevron-down drp-arrow nocolor"></i>
-                    </a>
-
-                    <div class="dropdown-menu dash-h-dropdown dropdown-menu-end">
-                        @if (\Auth::guard('customer')->check())
-                            @foreach (App\Models\Utility::languages() as $code => $lang)
-                                <a href="{{ route('customer.change.language', $code) }}"
-                                    class="dropdown-item {{ $currantLang == $code ? 'text-primary' : '' }}">
-                                    <span>{{ ucFirst($lang) }}</span>
-                                </a>
-                            @endforeach
-                        @elseif(\Auth::guard('vender')->check())
-                            @foreach (App\Models\Utility::languages() as $code => $lang)
-                                <a href="{{ route('vender.change.language', $code) }}"
-                                    class="dropdown-item {{ $currantLang == $code ? 'text-primary' : '' }}">
-                                    <span>{{ ucFirst($lang) }}</span>
-                                </a>
-                            @endforeach
-                        @else
-                            @foreach (App\Models\Utility::languages() as $code => $lang)
-                                <a href="{{ route('change.language', $code) }}"
-                                    class="dropdown-item {{ $currantLang == $code ? 'text-primary' : '' }}">
-                                    <span>{{ ucFirst($lang) }}</span>
-                                </a>
-                            @endforeach
-                        @endif
-
-                        @if (\Auth::user()->type == 'company')
-                            <div class="dropdown-divider m-0"></div>
-                            <a href="#" data-url="{{ route('create.language') }}"
-                                class="dropdown-item text-primary" data-bs-toggle="tooltip"
-                                title="{{ __('Create') }}" data-ajax-popup="true"
-                                data-title="{{ __('Create New Language') }}">{{ __('Create Language') }}
-                            </a>
-                        @endif
-
-                        @if (\Auth::user()->type == 'company')
-                            <div class="dropdown-divider m-0"></div>
-                            <a class="dropdown-item text-primary"
-                                href="{{ route('manage.language', [$currantLang]) }}">{{ __('Manage Language') }}</a>
-                        @endif
-
-
-                    </div>
-
-                </li>
-            </ul>
-        </div>
 
     </div>
 </header>

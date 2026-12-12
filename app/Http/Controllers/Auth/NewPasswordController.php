@@ -25,7 +25,7 @@ class NewPasswordController extends Controller
             if ($lang == '') {
                 $lang = Utility::getValByName('default_language');
             }
-            \App::setLocale($lang);
+            \App::setLocale('en');
             return view('auth.reset-password', ['request' => $request, 'lang' => $lang]);
         }
         else{

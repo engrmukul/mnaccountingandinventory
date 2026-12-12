@@ -21,7 +21,7 @@ class XSS
     {
         if(\Auth::check())
         {
-            \App::setLocale(\Auth::user()->lang);
+            \App::setLocale('en');
 
             if(\Auth::user()->type == 'company')
             {

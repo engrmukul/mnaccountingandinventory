@@ -40,7 +40,7 @@ class PasswordResetLinkController extends Controller
             $lang = Utility::getValByName('default_language');
         }
 
-        \App::setLocale($lang);
+        \App::setLocale('en');
         return view('auth.forgot-password', compact('lang'));
     }
 

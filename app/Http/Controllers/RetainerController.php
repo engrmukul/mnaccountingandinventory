@@ -515,10 +515,10 @@ class RetainerController extends Controller
                     $users = User::where('id', $retainer->created_by)->first();
 
                     if (!is_null($users)) {
-                        \App::setLocale($users->lang);
+                        \App::setLocale('en');
                     } else {
                         $users = User::where('type', 'owner')->first();
-                        \App::setLocale($users->lang);
+                        \App::setLocale('en');
                     }
 
                     $retainer    = Retainer::where('id', $id)->first();

@@ -104,7 +104,7 @@ class RegisteredUserController extends Controller
             $lang = \App\Models\Utility::getValByName('default_language');
         }
 
-        \App::setLocale($lang);
+        \App::setLocale('en');
 
         return view('auth.register', compact('lang'));
     }

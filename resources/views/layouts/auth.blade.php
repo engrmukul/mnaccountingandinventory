@@ -133,7 +133,6 @@
                         </button>
                         <div class="collapse navbar-collapse" id="navbarlogin">
                             <ul class="navbar-nav align-items-center ms-auto mb-2 mb-lg-0">
-                                @yield('auth-lang')
                             </ul>
                         </div>
                     </div>

@@ -1394,10 +1394,10 @@ class BillController extends Controller
                     $users = User::where('id', $bill->created_by)->first();
     
                     if (!is_null($users)) {
-                        \App::setLocale($users->lang);
+                        \App::setLocale('en');
                     } else {
                         $users = User::where('type', 'owner')->first();
-                        \App::setLocale($users->lang);
+                        \App::setLocale('en');
                     }
     
     

@@ -48,7 +48,7 @@ class AuthenticatedSessionController extends Controller
             $lang = Utility::getValByName('default_language');
         }
 
-        \App::setLocale($lang);
+        \App::setLocale('en');
         return view('auth.login', compact('lang'));
     }
 
@@ -193,7 +193,7 @@ class AuthenticatedSessionController extends Controller
             $lang = Utility::getValByName('default_language');
         }
 
-        \App::setLocale($lang);
+        \App::setLocale('en');
 
         return view('auth.customer_login', compact('lang'));
     }
@@ -314,7 +314,7 @@ class AuthenticatedSessionController extends Controller
             $lang = Utility::getValByName('default_language');
         }
 
-        \App::setLocale($lang);
+        \App::setLocale('en');
 
         return view('auth.vender_login', compact('lang'));
     }
@@ -425,7 +425,7 @@ class AuthenticatedSessionController extends Controller
             $lang = Utility::getValByName('default_language');
         }
 
-        \App::setLocale($lang);
+        \App::setLocale('en');
 
         return view('auth.login', compact('lang'));
     }
@@ -437,7 +437,7 @@ class AuthenticatedSessionController extends Controller
             $lang = Utility::getValByName('default_language');
         }
 
-        \App::setLocale($lang);
+        \App::setLocale('en');
 
         return view('auth.forgot-password', compact('lang'));
     }
@@ -449,7 +449,7 @@ class AuthenticatedSessionController extends Controller
             $lang = Utility::getValByName('default_language');
         }
 
-        \App::setLocale($lang);
+        \App::setLocale('en');
 
         return view('auth.customer_login', compact('lang'));
     }
@@ -461,7 +461,7 @@ class AuthenticatedSessionController extends Controller
             $lang = Utility::getValByName('default_language');
         }
 
-        \App::setLocale($lang);
+        \App::setLocale('en');
 
         return view('auth.vender_login', compact('lang'));
     }
@@ -477,7 +477,7 @@ class AuthenticatedSessionController extends Controller
             $lang = Utility::getValByName('default_language');
         }
 
-        \App::setLocale($lang);
+        \App::setLocale('en');
 
         return view('auth.customerEmail', compact('lang'));
     }
@@ -532,7 +532,7 @@ class AuthenticatedSessionController extends Controller
             $lang = Utility::getValByName('default_language');
         }
 
-        \App::setLocale($lang);
+        \App::setLocale('en');
 
         return view('auth.passwords.reset')->with(
             [
@@ -591,7 +591,7 @@ class AuthenticatedSessionController extends Controller
             $lang = Utility::getValByName('default_language');
         }
 
-        \App::setLocale($lang);
+        \App::setLocale('en');
 
         return view('auth.vendorEmail', compact('lang'));
     }

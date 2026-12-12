@@ -512,27 +512,7 @@
                                         @enderror
                                     </div>
                                 </div>
-                                <div class="col-md-4">
-                                    <div class="form-group">
-                                        {{ Form::label('default_language', __('Default Language'), ['class' => 'form-label']) }}
-                                        <div class="changeLanguage">
-
-                                            <select name="default_language" id="default_language" class="form-control select">
-                                                @foreach (App\Models\Utility::languages() as $code => $language)
-                                                <option @if ($lang==$code) selected @endif value="{{ $code }}">
-                                                    {{ Str::upper($language) }}
-                                                </option>
-                                                @endforeach
-                                            </select>
-                                        </div>
-                                        @error('default_language')
-                                        <span class="invalid-default_language" role="alert">
-                                            <strong class="text-danger">{{ $message }}</strong>
-                                        </span>
-                                        @enderror
-                                    </div>
-
-                                </div>
+                                <input type="hidden" name="default_language" value="en">
                                 <div class="col">
                                     <div class="row">
                                         <div class="col-md-4 my-auto">
