@@ -157,6 +157,28 @@ $SITE_RTL = !empty($setting['SITE_RTL']) ? $setting['SITE_RTL'] : 'off';
                 </li>
                 @endcan
                 @else --}}
+                {{-- -------  Branding (company only) ---------- --}}
+                @if (\Auth::guard('web')->check() && \Auth::guard('web')->user()->type == 'company')
+                <li
+                    class="dash-item dash-hasmenu {{ Request::segment(1) == 'marketing' ? ' active dash-trigger' : '' }}">
+                    <a href="#!" class="dash-link "><span class="dash-micon"><i
+                                class="ti ti-speakerphone"></i></span><span class="dash-mtext">{{ __('Branding') }}</span>
+                        <span class="dash-arrow"><i data-feather="chevron-right"></i></span>
+                    </a>
+                    <ul class="dash-submenu {{ Request::segment(1) == 'marketing' ? 'show' : '' }}">
+                        <li class="dash-item {{ Request::segment(2) == 'sms' ? ' active' : '' }}">
+                            <a class="dash-link" href="{{ route('marketing.index', 'sms') }}">{{ __('SMS Marketing') }}</a>
+                        </li>
+                        <li class="dash-item {{ Request::segment(2) == 'call' ? ' active' : '' }}">
+                            <a class="dash-link" href="{{ route('marketing.index', 'call') }}">{{ __('Call Marketing') }}</a>
+                        </li>
+                        <li class="dash-item {{ Request::segment(2) == 'email' ? ' active' : '' }}">
+                            <a class="dash-link" href="{{ route('marketing.index', 'email') }}">{{ __('Email Marketing') }}</a>
+                        </li>
+                    </ul>
+                </li>
+                @endif
+
                 @if (Gate::check('manage user') || Gate::check('manage role'))
                 <li
                     class="dash-item dash-hasmenu {{ Request::segment(1) == 'users' || Request::segment(1) == 'roles' || Request::segment(1) == 'permissions' ? ' active dash-trigger' : '' }}">

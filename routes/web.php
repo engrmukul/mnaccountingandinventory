@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\TapPaymentController;
+use App\Http\Controllers\MarketingController;
 use App\Models\Utility;
 
 use Illuminate\Support\Facades\Route;
@@ -1230,4 +1231,11 @@ Route::any('/retainer-get-khalti-status',[KhaltiPaymentController::class,'getRet
 Route::any('/retainer-ozow-payment', [OzowPaymentController::class, 'retainerPayWithozow'])->name('retainer.with.ozow');
 Route::any('/retainer-get-ozow-status/{id}',[OzowPaymentController::class,'getRetainerPaymentStatus'])->name('retainer.get.ozow.status');
 
-
+// Branding: SMS / Call / Email marketing (company only; checked in controller)
+Route::prefix('marketing')->name('marketing.')->middleware(['auth', 'XSS', 'revalidate'])->group(function () {
+    Route::get('campaign/{id}', [MarketingController::class, 'show'])->name('show')->whereNumber('id');
+    Route::get('campaign/{id}/file/{which}', [MarketingController::class, 'file'])->name('file')->whereNumber('id');
+    Route::delete('campaign/{id}', [MarketingController::class, 'destroy'])->name('destroy')->whereNumber('id');
+    Route::get('{type}', [MarketingController::class, 'index'])->name('index')->where('type', 'sms|call|email');
+    Route::post('{type}', [MarketingController::class, 'store'])->name('store')->where('type', 'sms|call|email');
+});
